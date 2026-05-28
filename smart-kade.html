@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Kade — Digitalizing Sri Lankan Retail</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1525;
+    --navy-2: #131f35;
+    --navy-3: #1a2740;
+    --card: #1c2b42;
+    --green: #2ee8a0;
+    --green-dim: #1db87e;
+    --white: #f0f6ff;
+    --muted: #7a92b4;
+    --border: rgba(46,232,160,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,21,37,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--green);
+    color: var(--navy);
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(46,232,160,0.35); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(46,232,160,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    bottom: -300px; left: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(13,56,104,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    flex: 1;
+    max-width: 580px;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46,232,160,0.1);
+    border: 1px solid var(--border);
+    color: var(--green);
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--green); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 460px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green);
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,232,160,0.4); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--green); background: rgba(46,232,160,0.05); }
+
+  /* hero mockup area */
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+  .phone-frame {
+    width: 280px;
+    height: 580px;
+    background: var(--navy-3);
+    border-radius: 44px;
+    border: 2px solid rgba(255,255,255,0.1);
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
+    transform: rotate(3deg);
+    transition: transform 0.4s ease;
+  }
+  .phone-frame:hover { transform: rotate(0deg) scale(1.02); }
+  .phone-notch {
+    width: 100px; height: 28px;
+    background: var(--navy);
+    border-radius: 0 0 20px 20px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .phone-screen {
+    padding: 16px;
+    height: calc(100% - 28px);
+  }
+  .app-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .app-logo-sm { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.95rem; }
+  .app-logo-sm span { color: var(--green); }
+  .app-avatar { width: 28px; height: 28px; background: var(--green); border-radius: 50%; opacity: 0.8; }
+  .app-greeting { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+  .app-store-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 16px; }
+  .stat-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .stat-card {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .stat-label { font-size: 0.6rem; color: var(--muted); margin-bottom: 4px; }
+  .stat-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--green); }
+  .section-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .product-list { display: flex; flex-direction: column; gap: 6px; }
+  .product-item {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px; padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .product-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .product-dot.low { background: #ff6b6b; }
+  .product-name { font-size: 0.7rem; flex: 1; }
+  .product-price { font-size: 0.7rem; color: var(--green); font-weight: 600; }
+  .checkout-bar {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    background: var(--green);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .checkout-label { font-size: 0.75rem; font-weight: 700; color: var(--navy); }
+  .checkout-amount { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+
+  /* floating second phone */
+  .phone-frame-2 {
+    width: 220px;
+    height: 440px;
+    background: var(--card);
+    border-radius: 36px;
+    border: 2px solid rgba(255,255,255,0.08);
+    position: absolute;
+    right: -40px; bottom: -60px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transform: rotate(-4deg);
+  }
+  .phone-notch-2 {
+    width: 80px; height: 22px;
+    background: var(--navy-2);
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto;
+  }
+  .analytics-screen { padding: 14px; }
+  .analytics-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 80px; margin-bottom: 12px; }
+  .bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--green-dim), var(--green));
+    border-radius: 4px 4px 0 0;
+    opacity: 0.8;
+    animation: barGrow 1.5s ease both;
+  }
+  @keyframes barGrow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); } }
+  .insight-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.65rem;
+  }
+  .insight-item:last-child { border-bottom: none; }
+  .insight-name { color: var(--muted); }
+  .insight-val { color: var(--green); font-weight: 600; }
+
+  /* hero stats strip */
+  .stats-strip {
+    display: flex;
+    gap: 48px;
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item {}
+  .stat-number { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green); }
+  .stat-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--navy-2); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; }
+  .problem-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .problem-card:hover { transform: translateY(-4px); border-color: var(--border); }
+  .problem-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+  }
+  .problem-icon { font-size: 2rem; margin-bottom: 16px; }
+  .problem-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+  .problem-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+  /* ── SOLUTION ── */
+  .solution { display: flex; gap: 80px; align-items: center; }
+  .solution-text { flex: 1; }
+  .solution-visual { flex: 1; display: flex; justify-content: center; }
+
+  /* checkout mockup */
+  .checkout-phone {
+    width: 300px; height: 620px;
+    background: var(--navy-3);
+    border-radius: 48px;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 50px 120px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+  }
+  .checkout-notch {
+    width: 110px; height: 30px;
+    background: var(--navy);
+    border-radius: 0 0 22px 22px;
+    margin: 0 auto;
+  }
+  .checkout-content { padding: 20px 18px; }
+  .checkout-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .checkout-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 20px; }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .cart-item-left { display: flex; align-items: center; gap: 10px; }
+  .cart-icon { width: 32px; height: 32px; background: rgba(46,232,160,0.15); border-radius: 8px; display: grid; place-items: center; font-size: 1rem; }
+  .cart-name { font-size: 0.78rem; font-weight: 500; }
+  .cart-qty { font-size: 0.68rem; color: var(--muted); }
+  .cart-price { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+  .divider { height: 1px; background: rgba(255,255,255,0.07); margin: 16px 0; }
+  .total-row { display: flex; justify-content: space-between; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 20px; }
+  .total-amount { color: var(--green); }
+  .qr-section {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .qr-label { font-size: 0.65rem; color: #333; font-weight: 600; }
+  .qr-code {
+    width: 100px; height: 100px;
+  }
+  .pay-btn {
+    width: 100%; background: var(--green); color: var(--navy);
+    border: none; border-radius: 16px; padding: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.95rem;
+    margin-top: 14px; cursor: pointer;
+    position: absolute; bottom: 20px; left: 18px; right: 18px;
+    width: calc(100% - 36px);
+  }
+
+  /* ── FEATURES ── */
+  .features { background: var(--navy-2); }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 32px;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-6px); border-color: var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: rgba(46,232,160,0.1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: grid; place-items: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  .feature-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+  .feature-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+  /* ── MARKET ── */
+  .market { display: flex; gap: 80px; align-items: center; }
+  .market-text { flex: 1; }
+  .market-visual { flex: 1; }
+  .market-bars { display: flex; flex-direction: column; gap: 16px; }
+  .mbar-row { }
+  .mbar-label { font-size: 0.85rem; color: var(--white); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .mbar-label span { color: var(--green); font-weight: 700; }
+  .mbar-track { height: 52px; background: var(--card); border-radius: 12px; overflow: hidden; position: relative; }
+  .mbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-dim), var(--green));
+    border-radius: 12px;
+    display: flex; align-items: center; padding-left: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--navy);
+    animation: growBar 1.5s ease both;
+  }
+  @keyframes growBar { from { width: 0 !important; } }
+  .mbar-fill.small { background: rgba(46,232,160,0.2); color: var(--green); }
+  .market-note {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: rgba(46,232,160,0.07);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .market-note strong { color: var(--white); }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--navy-2); text-align: center; }
+  .pricing-grid { display: flex; gap: 24px; justify-content: center; max-width: 700px; margin: 0 auto; }
+  .pricing-card {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: left;
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.featured {
+    border-color: var(--green);
+    background: linear-gradient(145deg, rgba(46,232,160,0.08), var(--card));
+  }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: var(--navy);
+    padding: 5px 18px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+  }
+  .pricing-tier { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green); font-weight: 600; margin-bottom: 12px; }
+  .pricing-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.4rem; font-weight: 800; margin-bottom: 4px; }
+  .pricing-price sub { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+  .pricing-sub { color: var(--muted); font-size: 0.82rem; margin-bottom: 28px; }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pricing-features li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+  .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .pricing-features li.no::before { content: '✕'; color: #ff6b6b; }
+  .pricing-features li.no { opacity: 0.6; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(46,232,160,0.08), rgba(13,21,37,0.5));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 100px 60px;
+  }
+  .cta-section h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+  .cta-section .section-sub { margin: 0 auto 40px; text-align: center; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; }
+  .footer-logo span { color: var(--green); }
+  .footer-links { display: flex; gap: 32px; list-style: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { color: var(--muted); font-size: 0.82rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; flex-direction: column; gap: 60px; }
+    .hero-visual { width: 100%; }
+    .solution { flex-direction: column; }
+    .features-grid { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .market { flex-direction: column; }
+    .pricing-grid { flex-direction: column; max-width: 340px; }
+    .roadmap-line { flex-direction: column; gap: 24px; align-items: flex-start; padding-left: 24px; }
+    .roadmap-line::before { display: none; }
+    .road-item { text-align: left; display: flex; gap: 16px; align-items: flex-start; }
+    .road-dot { flex-shrink: 0; margin: 0; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .stats-strip { gap: 28px; }
+    .phone-frame-2 { display: none; }
+    .cta-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Smart <span>Kade</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Now in beta · Colombo Suburbs</div>
+    <h1>Digitalize Your<br><span class="accent">Neighborhood</span><br>Kade.</h1>
+    <p class="hero-sub">A smart, localized POS system built for Sri Lankan micro-merchants. Replace the potha with a powerful app — works offline, speaks Sinhala & Tamil.</p>
+    <div class="hero-btns">
+      <a href="#solution" class="btn-primary">See How It Works →</a>
+      <a href="#pricing" class="btn-secondary">View Pricing</a>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-number">85%</div>
+        <div class="stat-desc">of households rely on<br>micro-merchants</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">0%</div>
+        <div class="stat-desc">merchant fee on<br>payments under Rs.5k</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">Rs.750</div>
+        <div class="stat-desc">per month to<br>get started</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Main Phone -->
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="app-header">
+          <div class="app-logo-sm">Smart <span>Kade</span></div>
+          <div class="app-avatar"></div>
+        </div>
+        <div class="app-greeting">Good morning,</div>
+        <div class="app-store-name">Saman's Kade 🏪</div>
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-label">Today's Sales</div>
+            <div class="stat-val">Rs.4,280</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Items Sold</div>
+            <div class="stat-val">34</div>
+          </div>
+        </div>
+        <div class="section-label">Inventory</div>
+        <div class="product-list">
+          <div class="product-item">
+            <div class="product-dot"></div>
+            <div class="product-name">Anchor Milk 1L</div>
+            <div class="product-price">Rs.380</div>
+          </div>
+          <div class="product-item">
+            <div class="product-dot"></div>
+            <div class="product-name">Sunlight Soap</div>
+            <div class="product-price">Rs.95</div>
+          </div>
+          <div class="product-item">
+            <div class="product-dot low"></div>
+            <div class="product-name">Rice 1kg ⚠ Low</div>
+            <div class="product-price">Rs.220</div>
+          </div>
+          <div class="product-item">
+            <div class="product-dot"></div>
+            <div class="product-name">Milo Tin 400g</div>
+            <div class="product-price">Rs.640</div>
+          </div>
+        </div>
+        <div class="checkout-bar">
+          <div class="checkout-label">💳 Checkout</div>
+          <div class="checkout-amount">Rs.1,335</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Phone -->
+    <div class="phone-frame-2">
+      <div class="phone-notch-2"></div>
+      <div class="analytics-screen">
+        <div class="analytics-title">📊 Daily Insights</div>
+        <div class="chart-bars">
+          <div class="bar" style="height:40%; animation-delay:0.1s"></div>
+          <div class="bar" style="height:65%; animation-delay:0.2s"></div>
+          <div class="bar" style="height:50%; animation-delay:0.3s"></div>
+          <div class="bar" style="height:80%; animation-delay:0.4s"></div>
+          <div class="bar" style="height:60%; animation-delay:0.5s"></div>
+          <div class="bar" style="height:90%; animation-delay:0.6s"></div>
+          <div class="bar" style="height:75%; animation-delay:0.7s"></div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-name">Top Product</span>
+          <span class="insight-val">Milk +32%</span>
+        </div>
+        <div class="insight-item">
+          <span class="insight-name">Transactions</span>
+          <span class="insight-val">47 today</span>
+        </div>
+        <div class="insight-item">
+          <span class="insight-name">Gross Profit</span>
+          <span class="insight-val">Rs.1,840</span>
+        </div>
+        <div class="insight-item">
+          <span class="insight-name">QR Payments</span>
+          <span class="insight-val">12 scans</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="reveal">
+    <div class="section-tag">The Problem</div>
+    <h2>The Inefficiency of<br>the "Potha"</h2>
+    <p class="section-sub">Sri Lanka's 600,000+ neighborhood kades run on physical notebooks — leaving money on the table every single day.</p>
+  </div>
+  <div class="problem-grid reveal">
+    <div class="problem-card">
+      <div class="problem-icon">📓</div>
+      <h3>Manual Logbooks</h3>
+      <p>Most vendors rely on physical notebooks (poth) for credit and inventory. This leads to massive calculation errors, lost pages, and zero business insights.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📦</div>
+      <h3>Inventory Blindness</h3>
+      <p>No way to track real-time stock levels. Vendors often realize they're out of essential items like milk or soap only when a customer asks for it.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <h3>Lost Revenue</h3>
+      <p>Without data on what sells, vendors can't optimize stock. Popular items run out; slow movers tie up capital. Profits silently disappear.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔌</div>
+      <h3>Digital Exclusion</h3>
+      <p>Existing POS solutions are built for supermarkets — too expensive, too complex, and in English only. The kade owner is left behind.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="solution-text reveal">
+    <div class="section-tag">The Solution</div>
+    <h2>A POS in<br>Your Pocket</h2>
+    <p class="section-sub">Smart Kade turns any Android smartphone into a powerful retail terminal — designed specifically for Sri Lankan vendors with simplicity, vernacular support, and offline capabilities at its core.</p>
+    <div class="problem-grid" style="grid-template-columns:1fr; max-width:400px; gap:14px;">
+      <div class="problem-card" style="padding:22px 28px; display:flex; align-items:flex-start; gap:14px;">
+        <span style="font-size:1.4rem; flex-shrink:0;">📷</span>
+        <div>
+          <h3 style="margin-bottom:6px; font-size:0.95rem;">Instant Barcode Scanning</h3>
+          <p style="font-size:0.83rem;">Use the phone's camera to scan FMCG barcodes and auto-fill product names from our shared local database.</p>
+        </div>
+      </div>
+      <div class="problem-card" style="padding:22px 28px; display:flex; align-items:flex-start; gap:14px;">
+        <span style="font-size:1.4rem; flex-shrink:0;">🎙️</span>
+        <div>
+          <h3 style="margin-bottom:6px; font-size:0.95rem;">Sinhala & Tamil Voice Entry</h3>
+          <p style="font-size:0.83rem;">Add loose items like Rice and Vegetables using voice-to-text in Sinhala or Tamil — no typing needed.</p>
+        </div>
+      </div>
+      <div class="problem-card" style="padding:22px 28px; display:flex; align-items:flex-start; gap:14px;">
+        <span style="font-size:1.4rem; flex-shrink:0;">📶</span>
+        <div>
+          <h3 style="margin-bottom:6px; font-size:0.95rem;">Works 100% Offline</h3>
+          <p style="font-size:0.83rem;">Never lose a sale due to bad connectivity. All data syncs automatically when you're back on 4G or WiFi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="solution-visual reveal">
+    <div class="checkout-phone">
+      <div class="checkout-notch"></div>
+      <div class="checkout-content">
+        <div class="checkout-title">Current Bill</div>
+        <div class="checkout-sub">Tap item to add · Swipe to remove</div>
+
+        <div class="cart-item">
+          <div class="cart-item-left">
+            <div class="cart-icon">🥛</div>
+            <div>
+              <div class="cart-name">Anchor Milk 1L</div>
+              <div class="cart-qty">x2 units</div>
+            </div>
+          </div>
+          <div class="cart-price">Rs.760</div>
+        </div>
+        <div class="cart-item">
+          <div class="cart-item-left">
+            <div class="cart-icon">🧼</div>
+            <div>
+              <div class="cart-name">Sunlight Soap Bar</div>
+              <div class="cart-qty">x1 unit</div>
+            </div>
+          </div>
+          <div class="cart-price">Rs.95</div>
+        </div>
+        <div class="cart-item">
+          <div class="cart-item-left">
+            <div class="cart-icon">🍫</div>
+            <div>
+              <div class="cart-name">Milo Tin 400g</div>
+              <div class="cart-qty">x1 unit</div>
+            </div>
+          </div>
+          <div class="cart-price">Rs.640</div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="total-row">
+          <span>Total</span>
+          <span class="total-amount">Rs.1,495</span>
+        </div>
+
+        <div class="qr-section">
+          <div class="qr-label">LANKAQR — Scan to Pay</div>
+          <!-- SVG QR code simulation -->
+          <svg class="qr-code" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- QR outer border -->
+            <rect width="100" height="100" fill="white"/>
+            <!-- Position squares -->
+            <rect x="5" y="5" width="28" height="28" fill="none" stroke="#000" stroke-width="3"/>
+            <rect x="12" y="12" width="14" height="14" fill="#000"/>
+            <rect x="67" y="5" width="28" height="28" fill="none" stroke="#000" stroke-width="3"/>
+            <rect x="74" y="12" width="14" height="14" fill="#000"/>
+            <rect x="5" y="67" width="28" height="28" fill="none" stroke="#000" stroke-width="3"/>
+            <rect x="12" y="74" width="14" height="14" fill="#000"/>
+            <!-- Data modules (simulated) -->
+            <rect x="40" y="5" width="5" height="5" fill="#000"/>
+            <rect x="50" y="5" width="5" height="5" fill="#000"/>
+            <rect x="58" y="5" width="5" height="5" fill="#000"/>
+            <rect x="40" y="13" width="5" height="5" fill="#000"/>
+            <rect x="55" y="13" width="5" height="5" fill="#000"/>
+            <rect x="40" y="21" width="5" height="5" fill="#000"/>
+            <rect x="48" y="21" width="5" height="5" fill="#000"/>
+            <rect x="60" y="21" width="5" height="5" fill="#000"/>
+            <rect x="5" y="40" width="5" height="5" fill="#000"/>
+            <rect x="13" y="40" width="5" height="5" fill="#000"/>
+            <rect x="22" y="40" width="5" height="5" fill="#000"/>
+            <rect x="37" y="37" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="45" y="37" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="53" y="37" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="61" y="37" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="69" y="37" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="37" y="45" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="53" y="45" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="69" y="45" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="37" y="53" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="45" y="53" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="61" y="53" width="5" height="5" fill="#2ee8a0"/>
+            <rect x="5" y="50" width="5" height="5" fill="#000"/>
+            <rect x="21" y="50" width="5" height="5" fill="#000"/>
+            <rect x="5" y="58" width="5" height="5" fill="#000"/>
+            <rect x="14" y="58" width="5" height="5" fill="#000"/>
+            <rect x="40" y="65" width="5" height="5" fill="#000"/>
+            <rect x="50" y="65" width="5" height="5" fill="#000"/>
+            <rect x="62" y="65" width="5" height="5" fill="#000"/>
+            <rect x="70" y="65" width="5" height="5" fill="#000"/>
+            <rect x="85" y="65" width="5" height="5" fill="#000"/>
+            <rect x="40" y="73" width="5" height="5" fill="#000"/>
+            <rect x="55" y="73" width="5" height="5" fill="#000"/>
+            <rect x="78" y="73" width="5" height="5" fill="#000"/>
+            <rect x="85" y="73" width="5" height="5" fill="#000"/>
+            <rect x="40" y="81" width="5" height="5" fill="#000"/>
+            <rect x="48" y="81" width="5" height="5" fill="#000"/>
+            <rect x="60" y="81" width="5" height="5" fill="#000"/>
+            <rect x="70" y="81" width="5" height="5" fill="#000"/>
+            <rect x="88" y="81" width="5" height="5" fill="#000"/>
+            <rect x="40" y="89" width="5" height="5" fill="#000"/>
+            <rect x="55" y="89" width="5" height="5" fill="#000"/>
+            <rect x="65" y="89" width="5" height="5" fill="#000"/>
+            <rect x="80" y="89" width="5" height="5" fill="#000"/>
+          </svg>
+        </div>
+      </div>
+      <button class="pay-btn">Confirm Payment ✓</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 60px;">
+    <div class="section-tag">Features</div>
+    <h2>Built for Growth</h2>
+    <p class="section-sub" style="margin:0 auto;">Everything a neighborhood vendor needs — nothing they don't.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon">📦</div>
+      <h3>Stock Alerts</h3>
+      <p>Automatic notifications when high-demand inventory hits threshold levels. Never run out of your best sellers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Daily Insights</h3>
+      <p>Understand which products drive your profit and track daily sales trends — all in simple, visual dashboards.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📶</div>
+      <h3>Offline Mode</h3>
+      <p>Work without internet. All sales data syncs automatically once you're back on 4G or WiFi — zero data loss.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🖨️</div>
+      <h3>Bill Printing</h3>
+      <p>Connect a low-cost Bluetooth thermal printer for professional physical receipts, boosting credibility and customer trust.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>LANKAQR Payments</h3>
+      <p>Generate a unique QR code for every bill. Customers scan, pay, and you get instant confirmation — fully integrated with Central Bank standards.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗃️</div>
+      <h3>Crowdsourced DB</h3>
+      <p>Auto-fill product names from our shared Sri Lankan FMCG database when you scan barcodes — thousands of local products ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="market-text reveal">
+    <div class="section-tag">Market Opportunity</div>
+    <h2>Massive<br>Untapped Market</h2>
+    <p class="section-sub">Sri Lanka's informal retail sector is a multi-billion rupee digitalization opportunity hiding in plain sight.</p>
+  </div>
+  <div class="market-visual reveal">
+    <div class="market-bars">
+      <div class="mbar-row">
+        <div class="mbar-label">Traditional Retail (Micro) <span>85%</span></div>
+        <div class="mbar-track">
+          <div class="mbar-fill" style="width:85%">85%</div>
+        </div>
+      </div>
+      <div class="mbar-row">
+        <div class="mbar-label">Modern Trade (Supermarkets) <span>15%</span></div>
+        <div class="mbar-track">
+          <div class="mbar-fill small" style="width:15%">15%</div>
+        </div>
+      </div>
+    </div>
+    <div class="market-note">
+      <strong>Over 85% of Sri Lankan households</strong> still rely on neighborhood micro-merchants. This "Informal Sector" represents a multi-billion rupee digitalization opportunity — and virtually no existing solution is built for it.
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Pricing</div>
+    <h2>Scalable Micro-SaaS Model</h2>
+    <p class="section-sub" style="margin:0 auto 60px;">Affordable plans built for kade owners, not corporations.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="pricing-tier">Standard</div>
+      <div class="pricing-price">Rs.750 <sub>/month</sub></div>
+      <div class="pricing-sub">Everything to get started</div>
+      <ul class="pricing-features">
+        <li>Inventory & Sales Tracking</li>
+        <li>Barcode Scanning</li>
+        <li>Sinhala / Tamil UI</li>
+        <li>Offline Mode</li>
+        <li>Daily Insights</li>
+        <li class="no">Bill Printing Support</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">Rs.1,500 <sub>/month</sub></div>
+      <div class="pricing-sub">For growing businesses</div>
+      <ul class="pricing-features">
+        <li>Everything in Standard</li>
+        <li>Bill Printing Support</li>
+        <li>LANKAQR Payments</li>
+        <li>Stock Alerts</li>
+        <li>Advanced Analytics</li>
+        <li>Priority Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Join Us</div>
+    <h2>Empowering<br>the Corner Shop</h2>
+    <p class="section-sub">Our mission is to bring every traditional boutique into the digital economy — ensuring small businesses don't just survive, but thrive in a modern Sri Lanka.</p>
+    <div class="cta-btns">
+      <a href="mailto:build@smartkade.lk" class="btn-primary">Contact Us → build@smartkade.lk</a>
+      <a href="https://www.smartkade.lk" class="btn-secondary" target="_blank">Visit smartkade.lk</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Smart <span>Kade</span></div>
+  <ul class="footer-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="mailto:build@smartkade.lk">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Smart Kade · Digitalizing Sri Lankan Retail</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(13,21,37,0.97)'
+      : 'rgba(13,21,37,0.85)';
+  });
+</script>
+</body>
+</html>
